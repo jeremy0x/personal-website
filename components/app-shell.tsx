@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 
 import { fadeInAnimation } from "@/utils/framerAnimations";
 import { useSeasonalTheme } from "@/utils/useSeasonalTheme";
-import { ChristmasAudio } from "./christmas-audio";
 import { Navbar } from "./navbar";
 import { Preloader } from "./preloader";
 import { SnowShedOverlay } from "./snow-shed-overlay";
@@ -49,7 +48,6 @@ export const AppShell = () => {
         </Suspense>
       </motion.div>
       {isSeasonal && <SnowShedOverlay />}
-      {isSeasonal && <ChristmasAudio />}
     </>
   );
 };
