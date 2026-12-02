@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useSeasonalTheme } from "@/utils/useSeasonalTheme";
 
 export const PRELOADER_SESSION_KEY = "hasSeenHiPreloader";
 
@@ -10,6 +11,7 @@ const PRELOADER_TOTAL_MS = 2500;
 
 export const Preloader = () => {
   const prefersReducedMotion = useReducedMotion();
+  const isSeasonal = useSeasonalTheme();
   const [fadeOut, setFadeOut] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [shouldRender, setShouldRender] = useState(true);
@@ -80,7 +82,7 @@ export const Preloader = () => {
             transition: `opacity ${v}s`,
           }}
         >
-          <svg viewBox="0 0 100 100" className="w-32 h-32">
+          <svg viewBox="0 0 100 100" className="h-32 w-32 overflow-visible">
             <motion.circle
               cx="50"
               cy="50"
@@ -93,6 +95,42 @@ export const Preloader = () => {
               animate={{ pathLength: 1 }}
               transition={{ duration: d, ease: "easeInOut" }}
             />
+            {isSeasonal && (
+              <g>
+                <motion.path
+                  d="M 32 16 C 46 -7 76 -4 83 18 L 91 25"
+                  fill="none"
+                  stroke="#ef4444"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: t, delay: s, ease: "easeOut" }}
+                />
+                <motion.path
+                  d="M 27 18 Q 58 17 85 35"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: e, delay: s + 0.15, ease: "easeOut" }}
+                />
+                <motion.circle
+                  cx="93"
+                  cy="27"
+                  r="4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: e, delay: u, ease: "easeOut" }}
+                />
+              </g>
+            )}
             <motion.path
               d="M 32 38 Q 35 33 38 38"
               fill="none"
@@ -130,7 +168,7 @@ export const Preloader = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: w }}
           >
-            Hi
+            {isSeasonal ? "Ho Ho Hi" : "Hi"}
           </motion.p>
         </div>
       )}

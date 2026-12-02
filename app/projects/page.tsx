@@ -1,9 +1,10 @@
 "use client";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
+import { CardSnowCap } from "@/components/card-snow-cap";
 import { ProjectModal } from "@/components/project-modal";
 import type { ProjectData } from "@/data/projects";
 import { projectsData } from "@/data/projects";
@@ -36,6 +37,10 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(
     null,
   );
+  const [dragShedSignal, setDragShedSignal] = useState(0);
+  const [dragShedVx, setDragShedVx] = useState(0);
+  const lastTouchXRef = useRef<number | null>(null);
+  const lastShedAtRef = useRef(0);
   const isMobile = useMediaQuery("(max-width: 639px)");
   const effect = isMobile ? "cube" : "coverflow";
   const carouselReady = readyEffect === effect;
@@ -127,6 +132,27 @@ export default function Projects() {
           className="mySwiper"
           onSwiper={handleSwiperInit}
           onSlideChange={(s) => setActiveIndex(s.activeIndex)}
+          onSliderMove={(s) => {
+            const now = performance.now();
+            const currentX = s.touches.currentX;
+            const prevX = lastTouchXRef.current ?? currentX;
+            lastTouchXRef.current = currentX;
+            if (now - lastShedAtRef.current < 110) return;
+            lastShedAtRef.current = now;
+            const vx = Math.max(-5, Math.min(5, (currentX - prevX) * 0.22));
+            setDragShedVx(vx);
+            setDragShedSignal((prev) => prev + 1);
+          }}
+          onTouchEnd={() => {
+            lastTouchXRef.current = null;
+          }}
+          onSlideChangeTransitionStart={(s) => {
+            const now = performance.now();
+            if (now - lastShedAtRef.current < 140) return;
+            lastShedAtRef.current = now;
+            setDragShedVx(s.activeIndex >= activeIndex ? -2.2 : 2.2);
+            setDragShedSignal((prev) => prev + 1);
+          }}
           style={{ "--swiper-navigation-size": "25px" } as CSSProperties}
         >
           {projectsData.map((project, index) => (
@@ -139,6 +165,8 @@ export default function Projects() {
                 project={project}
                 index={index}
                 isActive={index === activeIndex}
+                shedSignal={index === activeIndex ? dragShedSignal : 0}
+                shedVx={dragShedVx}
                 onClick={() => handleProjectClick(project)}
               />
             </SwiperSlide>
@@ -155,19 +183,35 @@ interface ProjectCardProps {
   project: ProjectData;
   index: number;
   isActive: boolean;
+  shedSignal: number;
+  shedVx: number;
   onClick: () => void;
 }
 
-function ProjectCard({ project, index, isActive, onClick }: ProjectCardProps) {
+function ProjectCard({
+  project,
+  index,
+  isActive,
+  shedSignal,
+  shedVx,
+  onClick,
+}: ProjectCardProps) {
   const { name, description, logos, imageSrc, videoSrc } = project;
   const [isLoading, setIsLoading] = useState(true);
 
   return (
     <div
-      className="relative aspect-square h-143.75 w-143.75 overflow-hidden rounded-2xl border border-black/10 max-md:h-auto max-md:w-full dark:border-white/15"
+      className="relative aspect-square h-143.75 w-143.75 rounded-2xl max-md:h-auto max-md:w-full"
       onClick={onClick}
     >
-      <div className="relative h-full w-full cursor-pointer">
+      <CardSnowCap
+        variant="project"
+        seed={index}
+        shedSignal={shedSignal}
+        shedVx={shedVx}
+      />
+      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-black/10 dark:border-white/15">
+        <div className="relative h-full w-full cursor-pointer">
         {isLoading && (
           <div className="absolute top-0 left-0 z-10 flex h-full w-full items-center justify-center">
             <ImSpinner9 className="animate-spin text-4xl" />
@@ -212,6 +256,7 @@ function ProjectCard({ project, index, isActive, onClick }: ProjectCardProps) {
           <p className="text-sm font-medium sm:text-base">{description}</p>
           <div className="flex items-center gap-4 text-2xl">{logos}</div>
         </div>
+      </div>
       </div>
     </div>
   );

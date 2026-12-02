@@ -4,10 +4,13 @@ import { BsArrowRight, BsFileEarmarkPdf } from "react-icons/bs";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { SnowText } from "@/components/snow-text";
 import { fadeInAnimation } from "@/utils/framerAnimations";
+import { useSeasonalTheme } from "@/utils/useSeasonalTheme";
 
 export default function Home() {
   const prefersReducedMotion = useReducedMotion();
+  const isSeasonal = useSeasonalTheme();
 
   return (
     <>
@@ -21,14 +24,20 @@ export default function Home() {
               </p>
 
               <motion.h1 className="relative z-10 text-7xl font-black tracking-wide sm:text-9xl">
-                <span className="relative inline-block">
-                  <span className="relative z-10 text-neutral-900 dark:text-white">
-                    JEREMY
-                  </span>
+                <span className="relative inline-block leading-none">
+                  <SnowText
+                    text="JEREMY"
+                    isSeasonal={isSeasonal}
+                    className="text-neutral-900 dark:text-white"
+                  />
                   {!prefersReducedMotion && (
                     <>
                       <motion.span
-                        className="absolute top-0 left-0 z-0 text-blue-400"
+                        className={`absolute top-0 left-0 z-0 ${
+                          isSeasonal
+                            ? "text-emerald-500/80 dark:text-emerald-400/85"
+                            : "text-blue-400"
+                        }`}
                         initial={{ x: 0, y: 0 }}
                         animate={{ x: [-1, 1, -1], y: [1, -1, 1] }}
                         transition={{
@@ -40,7 +49,11 @@ export default function Home() {
                         JEREMY
                       </motion.span>
                       <motion.span
-                        className="absolute top-0 left-0 z-0 text-red-400"
+                        className={`absolute top-0 left-0 z-0 ${
+                          isSeasonal
+                            ? "text-red-500/85 dark:text-red-400/90"
+                            : "text-red-400"
+                        }`}
                         initial={{ x: 0, y: 0 }}
                         animate={{ x: [1, -1, 1], y: [-1, 1, -1] }}
                         transition={{

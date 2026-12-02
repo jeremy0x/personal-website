@@ -1,4 +1,5 @@
 "use client";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FiExternalLink } from "react-icons/fi";
 import { SiGmail, SiCalendly } from "react-icons/si";
@@ -6,10 +7,24 @@ import { RiTimeZoneLine } from "react-icons/ri";
 
 import { fadeInAnimation } from "@/utils/framerAnimations";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CardSnowCap } from "@/components/card-snow-cap";
+import { SnowText } from "@/components/snow-text";
+import { useSeasonalTheme } from "@/utils/useSeasonalTheme";
 
 const CALENDLY_URL = "https://calendly.com/jeremy0x/chat";
 
 export default function Page() {
+  const isSeasonal = useSeasonalTheme();
+  const [shedSignals, setShedSignals] = useState([0, 0, 0]);
+  const lastShedRef = useRef([0, 0, 0]);
+
+  const triggerCardShed = (index: number) => {
+    const now = performance.now();
+    if (now - lastShedRef.current[index] < 450) return;
+    lastShedRef.current[index] = now;
+    setShedSignals((prev) => prev.map((v, i) => (i === index ? v + 1 : v)));
+  };
+
   return (
     <>
       <Breadcrumbs
@@ -26,7 +41,7 @@ export default function Page() {
             <div className="z-10 mx-auto flex max-w-4xl flex-col items-center justify-center gap-16 px-4 pt-36 pb-16 sm:px-8">
               <article className="z-10 grid max-w-2xl gap-6 text-center">
                 <h1 className="text-4xl font-black tracking-widest uppercase sm:text-5xl">
-                  Contact
+                  <SnowText text="Contact" isSeasonal={isSeasonal} />
                 </h1>
                 <p className="mx-auto max-w-lg text-sm leading-loose tracking-wider text-neutral-600 sm:text-base dark:text-gray-400">
                   Feel free to reach out via email or schedule a quick chat.
@@ -39,7 +54,14 @@ export default function Page() {
                 <a
                   href="mailto:aworetanjeremiah@gmail.com"
                   className="contact-card group z-10"
+                  onMouseEnter={() => triggerCardShed(0)}
+                  onFocus={() => triggerCardShed(0)}
                 >
+                  <CardSnowCap
+                    variant="contact"
+                    seed={0}
+                    shedSignal={shedSignals[0]}
+                  />
                   <div className="contact-card-content">
                     <SiGmail className="mb-4 text-3xl text-neutral-400 transition-colors group-hover:text-neutral-900 dark:text-gray-500 dark:group-hover:text-white" />
                     <h2 className="mb-2 text-xs font-bold tracking-widest text-neutral-400 uppercase">
@@ -57,7 +79,14 @@ export default function Page() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact-card group z-10"
+                  onMouseEnter={() => triggerCardShed(1)}
+                  onFocus={() => triggerCardShed(1)}
                 >
+                  <CardSnowCap
+                    variant="contact"
+                    seed={1}
+                    shedSignal={shedSignals[1]}
+                  />
                   <div className="contact-card-content">
                     <SiCalendly className="mb-4 text-3xl text-neutral-400 transition-colors group-hover:text-neutral-900 dark:text-gray-500 dark:group-hover:text-white" />
                     <h2 className="mb-2 text-xs font-bold tracking-widest text-neutral-400 uppercase">
@@ -71,7 +100,15 @@ export default function Page() {
                 </a>
 
                 {/* Timezone Card */}
-                <div className="contact-card z-10">
+                <div
+                  className="contact-card z-10"
+                  onMouseEnter={() => triggerCardShed(2)}
+                >
+                  <CardSnowCap
+                    variant="contact"
+                    seed={2}
+                    shedSignal={shedSignals[2]}
+                  />
                   <div className="contact-card-content">
                     <RiTimeZoneLine className="mb-4 text-3xl text-neutral-400 dark:text-gray-500" />
                     <h2 className="mb-2 text-xs font-bold tracking-widest text-neutral-400 uppercase">

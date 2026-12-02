@@ -280,3 +280,170 @@ div.swiper-slide {
   border-color: rgba(255, 255, 255, 0.15);
   box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -4px 10px rgba(0, 0, 0, 0.2);
 }
+
+/* Seasonal Christmas Mode */
+@keyframes christmas-glitch-a {
+  0%,
+  18%,
+  22%,
+  57%,
+  61%,
+  63%,
+  89%,
+  93%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  19% {
+    opacity: 0.14;
+    transform: translateX(-0.6px);
+  }
+  20.5% {
+    opacity: 0.92;
+    transform: translateX(0.5px);
+  }
+  58.5% {
+    opacity: 0.18;
+    transform: translateX(0);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(0.6px);
+  }
+  62% {
+    opacity: 0.12;
+    transform: translateX(-0.4px);
+  }
+  90.5% {
+    opacity: 0.25;
+    transform: translateX(0);
+  }
+}
+
+@keyframes christmas-glitch-b {
+  0%,
+  11%,
+  14%,
+  41%,
+  44%,
+  47%,
+  74%,
+  77%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  12% {
+    opacity: 0.15;
+    transform: translateX(0.6px);
+  }
+  13% {
+    opacity: 0.85;
+    transform: translateX(-0.5px);
+  }
+  42% {
+    opacity: 0.12;
+    transform: translateX(0);
+  }
+  43.5% {
+    opacity: 0.96;
+    transform: translateX(-0.6px);
+  }
+  45.5% {
+    opacity: 0.2;
+    transform: translateX(0.4px);
+  }
+  75.5% {
+    opacity: 0.16;
+    transform: translateX(0);
+  }
+}
+
+@keyframes christmas-glitch-c {
+  0%,
+  29%,
+  33%,
+  66%,
+  68%,
+  71%,
+  83%,
+  86%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  30.5% {
+    opacity: 0.12;
+    transform: translateX(0.5px);
+  }
+  32% {
+    opacity: 0.95;
+    transform: translateX(-0.5px);
+  }
+  67% {
+    opacity: 0.18;
+    transform: translateX(0);
+  }
+  69.5% {
+    opacity: 0.12;
+    transform: translateX(0.6px);
+  }
+  84.5% {
+    opacity: 0.22;
+    transform: translateX(-0.4px);
+  }
+}
+
+.christmas-bulb-a {
+  animation: christmas-glitch-a 3.7s steps(1, end) infinite;
+}
+
+.christmas-bulb-b {
+  animation: christmas-glitch-b 4.9s steps(1, end) infinite;
+}
+
+.christmas-bulb-c {
+  animation: christmas-glitch-c 4.3s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-bulb-a,
+  .christmas-bulb-b,
+  .christmas-bulb-c {
+    animation: none;
+    opacity: 0.95;
+  }
+}
+
+html[data-seasonal="true"] .glass {
+  border-color: rgba(186, 230, 253, 0.55);
+  box-shadow:
+    0 12px 30px -10px rgba(14, 116, 144, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(186, 230, 253, 0.25);
+}
+
+html[data-seasonal="true"].dark .glass {
+  border-color: rgba(186, 230, 253, 0.18);
+  box-shadow:
+    0 16px 40px -15px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(224, 242, 254, 0.2),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.25);
+}
+
+html[data-seasonal="true"] .contact-card-content {
+  border-color: rgba(186, 230, 253, 0.6);
+  box-shadow:
+    0 12px 30px -10px rgba(14, 116, 144, 0.08),
+    inset 0 2px 0 rgba(224, 242, 254, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+}
+
+html[data-seasonal="true"].dark .contact-card-content {
+  border-color: rgba(186, 230, 253, 0.24);
+  box-shadow:
+    0 16px 40px -15px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(224, 242, 254, 0.22),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.25);
+}

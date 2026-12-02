@@ -7,6 +7,8 @@ import { fadeInAnimation } from "@/utils/framerAnimations";
 import { ThemeToggle } from "./theme-toggle";
 import { usePathname } from "next/navigation";
 import { useSeasonalTheme } from "@/utils/useSeasonalTheme";
+import { SeasonalLogo } from "./seasonal-logo";
+import { ChristmasLights } from "./christmas-lights";
 
 interface NavbarProps {
   animationDelay?: number;
@@ -15,8 +17,6 @@ interface NavbarProps {
 export const Navbar = ({ animationDelay = 0.5 }: NavbarProps) => {
   const pathname = usePathname();
   const isSeasonal = useSeasonalTheme();
-
-  const logoSrc = isSeasonal ? "/logo_seasonal.svg" : "/logo-icon.svg";
 
   return (
     <nav className="fixed inset-0 z-20 h-fit w-full bg-transparent backdrop-blur-sm transition-all duration-75">
@@ -31,14 +31,18 @@ export const Navbar = ({ animationDelay = 0.5 }: NavbarProps) => {
             transition={{ type: "spring", stiffness: 320, damping: 22 }}
             className="inline-block"
           >
-            <Image
-              src={logoSrc}
-              alt="Jeremiah Aworetan logo"
-              width={32}
-              height={32}
-              className="h-7 w-7 invert sm:h-8 sm:w-8 dark:invert-0"
-              priority
-            />
+            {isSeasonal ? (
+              <SeasonalLogo className="h-8 w-auto sm:h-9" />
+            ) : (
+              <Image
+                src="/logo-icon.svg"
+                alt="Jeremiah Aworetan logo"
+                width={32}
+                height={32}
+                className="h-7 w-7 invert sm:h-8 sm:w-8 dark:invert-0"
+                priority
+              />
+            )}
           </motion.div>
         </Link>
 
@@ -52,6 +56,7 @@ export const Navbar = ({ animationDelay = 0.5 }: NavbarProps) => {
           <ThemeToggle />
         </div>
       </motion.div>
+      {isSeasonal && <ChristmasLights />}
     </nav>
   );
 };

@@ -1,13 +1,15 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 
 import { fadeInAnimation } from "@/utils/framerAnimations";
+import { useSeasonalTheme } from "@/utils/useSeasonalTheme";
 import { Navbar } from "./navbar";
 import { Preloader } from "./preloader";
+import { SnowShedOverlay } from "./snow-shed-overlay";
 import { Socials } from "./socials";
 const ParticlesComponent = dynamic(() => import("@/components/particles"), {
   ssr: false,
@@ -16,6 +18,19 @@ const ParticlesComponent = dynamic(() => import("@/components/particles"), {
 export const AppShell = () => {
   const pathname = usePathname();
   const showSocials = pathname !== "/projects";
+  const isSeasonal = useSeasonalTheme();
+
+  useEffect(() => {
+    if (isSeasonal) {
+      document.documentElement.dataset.seasonal = "true";
+    } else {
+      delete document.documentElement.dataset.seasonal;
+    }
+
+    return () => {
+      delete document.documentElement.dataset.seasonal;
+    };
+  }, [isSeasonal]);
 
   return (
     <>
@@ -32,6 +47,7 @@ export const AppShell = () => {
           <ParticlesComponent id="tsparticles" />
         </Suspense>
       </motion.div>
+      {isSeasonal && <SnowShedOverlay />}
     </>
   );
 };
