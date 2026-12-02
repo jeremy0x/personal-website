@@ -75,22 +75,6 @@ export const projectsData: ProjectData[] = [
   },
 
   {
-    name: "Reelpay Mobile App",
-    link: "https://reelpay-web-link.onelink.me/FMTg/925gmol4",
-    description:
-      "Mobile application connecting UGC creators and influencers with brand collaborations.",
-    detailedDescription:
-      "A dedicated mobile platform built for content creators. It enables creators to find brand campaigns, manage job workflows, build professional video portfolios, and receive secure payments.",
-    logos: [
-      <SiFlutter className="text-lg" key="flutter" title="Flutter" />,
-      <SiDart className="text-lg" key="dart" title="Dart" />,
-      <SiGoogleplay className="text-lg" key="googleplay" title="Google Play Store" />,
-      <FaAppStore className="text-lg" key="appstore" title="Apple App Store" />,
-    ],
-    imageSrc: "/projects/reelpay-app-store.jpg",
-  },
-
-  {
     name: "Rock The House",
     link: "https://rth-prototype.jeremy0x.dev/",
     description:
@@ -106,6 +90,23 @@ export const projectsData: ProjectData[] = [
     ],
     imageSrc: "/projects/rth.jpg",
     videoSrc: "/projects/rth.mp4",
+  },
+
+  {
+    name: "Football for Peace",
+    link: "https://football-for-peace.vercel.app",
+    description:
+      "Interactive showcase of the Football for Peace initiative, celebrating its South American heritage and global mission.",
+    detailedDescription:
+      "An immersive, animated timeline experience detailing the history and impact of the Football for Peace (Fútbol Por La Paz) initiative, highlighting its United Nations partnerships (UNOSDP) and support from global icons like Pelé and Maradona.",
+    logos: [
+      <SiVite className="text-xl" key="vite" title="Vite" />,
+      <BiLogoReact key="react" title="React" />,
+      <BiLogoTailwindCss key="tailwind" title="Tailwind CSS" />,
+      <SiGreensock key="greensock" title="GSAP" />,
+    ],
+    imageSrc: "/projects/ffp.jpg",
+    videoSrc: "/projects/ffp.mp4",
   },
 
   {
@@ -127,20 +128,35 @@ export const projectsData: ProjectData[] = [
   },
 
   {
-    name: "Football for Peace",
-    link: "https://football-for-peace.vercel.app",
+    name: "Reelpay Mobile App",
+    link: "https://reelpay-web-link.onelink.me/FMTg/925gmol4",
     description:
-      "Interactive showcase of the Football for Peace initiative, celebrating its South American heritage and global mission.",
+      "Mobile application connecting UGC creators and influencers with brand collaborations.",
     detailedDescription:
-      "An immersive, animated timeline experience detailing the history and impact of the Football for Peace (Fútbol Por La Paz) initiative, highlighting its United Nations partnerships (UNOSDP) and support from global icons like Pelé and Maradona.",
+      "A dedicated mobile platform built for content creators. It enables creators to find brand campaigns, manage job workflows, build professional video portfolios, and receive secure payments.",
     logos: [
-      <SiVite className="text-xl" key="vite" title="Vite" />,
-      <BiLogoReact key="react" title="React" />,
-      <BiLogoTailwindCss key="tailwind" title="Tailwind CSS" />,
+      <SiFlutter className="text-lg" key="flutter" title="Flutter" />,
+      <SiDart className="text-lg" key="dart" title="Dart" />,
+      <SiGoogleplay className="text-lg" key="googleplay" title="Google Play Store" />,
+      <FaAppStore className="text-lg" key="appstore" title="Apple App Store" />,
+    ],
+    imageSrc: "/projects/reelpay-app-store.jpg",
+  },
+
+  {
+    name: "Curtain Reveal",
+    link: "https://gsap-concepts.jeremy0x.dev/curtain-reveal/",
+    description: "Immersive curtain reveal and counting preloader animation concept.",
+    detailedDescription:
+      "A premium curtain reveal and counting preloader animation concept built with GSAP, CustomEase, and SplitText. Features elegant image fan-out and smooth typography transitions.",
+    logos: [
+      <BiLogoJavascript key="js" title="JavaScript" />,
+      <BiLogoHtml5 key="html" title="HTML" />,
+      <BiLogoCss3 key="css" title="CSS" />,
       <SiGreensock key="greensock" title="GSAP" />,
     ],
-    imageSrc: "/projects/ffp.jpg",
-    videoSrc: "/projects/ffp.mp4",
+    imageSrc: "/projects/curtain-reveal.jpg",
+    videoSrc: "/projects/curtain-reveal.mp4",
   },
 
   {
@@ -161,6 +177,22 @@ export const projectsData: ProjectData[] = [
   },
 
   {
+    name: "Evolve Foundation",
+    link: "https://evolve-foundation-malkain.webflow.io/",
+    description:
+      "Website for Evolve Foundation, a clean energy workforce development nonprofit.",
+    detailedDescription:
+      "A Webflow site for Evolve Foundation, which connects untapped talent to careers in the clean energy industry through training, employer partnerships, and wraparound support. Features GSAP ScrollTrigger and SplitText animations with Lenis smooth scrolling.",
+    logos: [
+      <SiWebflow className="text-lg" key="webflow" title="Webflow" />,
+      <BiLogoJavascript key="js" title="JavaScript" />,
+      <SiGreensock key="greensock" title="GSAP" />,
+    ],
+    imageSrc: "/projects/evolve-foundation.jpg",
+    videoSrc: "/projects/evolve-foundation.mp4",
+  },
+
+  {
     name: "Reelpay Web App",
     link: "https://reelpay.co",
     description:
@@ -175,37 +207,6 @@ export const projectsData: ProjectData[] = [
       <SiFigma className="text-lg" key="figma" title="Figma" />,
     ],
     imageSrc: "/projects/reelpay-web.jpg",
-  },
-  {
-    name: "Paycrest Dashboard",
-    link: "https://app.paycrest.io",
-    description:
-      "Operations dashboard for Paycrest's senders and liquidity providers.",
-    detailedDescription:
-      "The web app senders and liquidity providers use to run on Paycrest's stablecoin payment routing protocol. Senders complete KYB, manage API keys and webhooks, set their own fees, and track on-ramp and off-ramp orders. Providers set rates for their currency pairs, configure payment service providers and their provision node, and monitor liquidity and order settlements.",
-    logos: [
-      <SiRemix key="remix" className="text-sm" title="Remix JS" />,
-      <BiLogoTailwindCss key="tailwind" title="Tailwind CSS" />,
-      <BiLogoTypescript key="typescript" title="TypeScript" />,
-      <SiFramer className="text-lg" key="framer" title="Framer Motion" />,
-    ],
-    imageSrc: "/projects/paycrest-dashboard.jpg",
-  },
-
-  {
-    name: "Curtain Reveal",
-    link: "https://gsap-concepts.jeremy0x.dev/curtain-reveal/",
-    description: "Immersive curtain reveal and counting preloader animation concept.",
-    detailedDescription:
-      "A premium curtain reveal and counting preloader animation concept built with GSAP, CustomEase, and SplitText. Features elegant image fan-out and smooth typography transitions.",
-    logos: [
-      <BiLogoJavascript key="js" title="JavaScript" />,
-      <BiLogoHtml5 key="html" title="HTML" />,
-      <BiLogoCss3 key="css" title="CSS" />,
-      <SiGreensock key="greensock" title="GSAP" />,
-    ],
-    imageSrc: "/projects/curtain-reveal.jpg",
-    videoSrc: "/projects/curtain-reveal.mp4",
   },
 
   {
@@ -225,50 +226,19 @@ export const projectsData: ProjectData[] = [
   },
 
   {
-    name: "Circle Wipe Intro",
-    link: "https://gsap-concepts.jeremy0x.dev/circle-wipe-intro/",
-    description: "Brand intro sequence with floating food items, radial circle wipe reveals, and interactive navigation.",
-    detailedDescription:
-      "An interactive brand intro concept featuring floating elements, smooth multi-layered radial circle wipe transition panels, and a custom overlay mobile menu powered by GSAP.",
-    logos: [
-      <BiLogoJavascript key="js" title="JavaScript" />,
-      <BiLogoHtml5 key="html" title="HTML" />,
-      <BiLogoCss3 key="css" title="CSS" />,
-      <SiGreensock key="greensock" title="GSAP" />,
-    ],
-    imageSrc: "/projects/circle-wipe-intro.jpg",
-    videoSrc: "/projects/circle-wipe-intro.mp4",
-  },
-  {
-    name: "Trailer Intro",
-    link: "https://gsap-concepts.jeremy0x.dev/trailer-intro/",
-    description: "Kinetic title sequence reveal with staggered text blocks, Anime.js typography animation, and floating replay controls.",
-    detailedDescription:
-      "An experimental kinetic trailer intro reveal timeline concept built with GSAP and Anime.js. Features staggered title wipes, kinetic text block reveals, and dynamic letter-by-letter typography animations.",
-    logos: [
-      <BiLogoJavascript key="js" title="JavaScript" />,
-      <BiLogoHtml5 key="html" title="HTML" />,
-      <BiLogoCss3 key="css" title="CSS" />,
-      <SiGreensock key="greensock" title="GSAP" />,
-    ],
-    imageSrc: "/projects/trailer-intro.jpg",
-    videoSrc: "/projects/trailer-intro.mp4",
-  },
-
-  {
-    name: "Evolve Foundation",
-    link: "https://evolve-foundation-malkain.webflow.io/",
+    name: "Paycrest Dashboard",
+    link: "https://app.paycrest.io",
     description:
-      "Website for Evolve Foundation, a clean energy workforce development nonprofit.",
+      "Operations dashboard for Paycrest's senders and liquidity providers.",
     detailedDescription:
-      "A Webflow site for Evolve Foundation, which connects untapped talent to careers in the clean energy industry through training, employer partnerships, and wraparound support. Features GSAP ScrollTrigger and SplitText animations with Lenis smooth scrolling.",
+      "The web app senders and liquidity providers use to run on Paycrest's stablecoin payment routing protocol. Senders complete KYB, manage API keys and webhooks, set their own fees, and track on-ramp and off-ramp orders. Providers set rates for their currency pairs, configure payment service providers and their provision node, and monitor liquidity and order settlements.",
     logos: [
-      <SiWebflow className="text-lg" key="webflow" title="Webflow" />,
-      <BiLogoJavascript key="js" title="JavaScript" />,
-      <SiGreensock key="greensock" title="GSAP" />,
+      <SiRemix key="remix" className="text-sm" title="Remix JS" />,
+      <BiLogoTailwindCss key="tailwind" title="Tailwind CSS" />,
+      <BiLogoTypescript key="typescript" title="TypeScript" />,
+      <SiFramer className="text-lg" key="framer" title="Framer Motion" />,
     ],
-    imageSrc: "/projects/evolve-foundation.jpg",
-    videoSrc: "/projects/evolve-foundation.mp4",
+    imageSrc: "/projects/paycrest-dashboard.jpg",
   },
 
   {
@@ -286,6 +256,22 @@ export const projectsData: ProjectData[] = [
       <SiFramer className="text-lg" key="framer" title="Framer Motion" />,
     ],
     imageSrc: "/projects/kazlat-lims.jpg",
+  },
+
+  {
+    name: "Circle Wipe Intro",
+    link: "https://gsap-concepts.jeremy0x.dev/circle-wipe-intro/",
+    description: "Brand intro sequence with floating food items, radial circle wipe reveals, and interactive navigation.",
+    detailedDescription:
+      "An interactive brand intro concept featuring floating elements, smooth multi-layered radial circle wipe transition panels, and a custom overlay mobile menu powered by GSAP.",
+    logos: [
+      <BiLogoJavascript key="js" title="JavaScript" />,
+      <BiLogoHtml5 key="html" title="HTML" />,
+      <BiLogoCss3 key="css" title="CSS" />,
+      <SiGreensock key="greensock" title="GSAP" />,
+    ],
+    imageSrc: "/projects/circle-wipe-intro.jpg",
+    videoSrc: "/projects/circle-wipe-intro.mp4",
   },
 
   {
@@ -321,21 +307,19 @@ export const projectsData: ProjectData[] = [
   },
 
   {
-    name: "Shape Up Fitness",
-    link: "https://shapeupfitnessonline.com",
-    githubLink: "https://github.com/jeremy0x/project-suf",
-    description:
-      "Website and online shop for Shape Up Fitness, a gym in Akure, Nigeria.",
+    name: "Trailer Intro",
+    link: "https://gsap-concepts.jeremy0x.dev/trailer-intro/",
+    description: "Kinetic title sequence reveal with staggered text blocks, Anime.js typography animation, and floating replay controls.",
     detailedDescription:
-      "Bold, editorial site for a community gym near FUTA South Gate. Covers its nine programmes from body toning to boxing and dance aerobics, a live session timetable that tracks the next class in Akure time, membership plans with an FAQ, a gallery, and member testimonials. The built-in shop lets members browse gym wear and accessories with search, a wishlist, a cart, and stock badges, then order on WhatsApp, with admin features for managing products.",
+      "An experimental kinetic trailer intro reveal timeline concept built with GSAP and Anime.js. Features staggered title wipes, kinetic text block reveals, and dynamic letter-by-letter typography animations.",
     logos: [
-      <SiVite key="vite" title="Vite" />,
-      <BiLogoReact key="react" title="React" />,
-      <BiLogoTailwindCss key="tailwind" title="Tailwind CSS" />,
-      <BiLogoTypescript key="typescript" title="TypeScript" />,
-      <SiFramer className="text-lg" key="framer" title="Framer Motion" />,
+      <BiLogoJavascript key="js" title="JavaScript" />,
+      <BiLogoHtml5 key="html" title="HTML" />,
+      <BiLogoCss3 key="css" title="CSS" />,
+      <SiGreensock key="greensock" title="GSAP" />,
     ],
-    imageSrc: "/projects/shape-up-fitness.jpg",
+    imageSrc: "/projects/trailer-intro.jpg",
+    videoSrc: "/projects/trailer-intro.mp4",
   },
 
   {
