@@ -96,37 +96,38 @@ export const Preloader = () => {
               transition={{ duration: d, ease: "easeInOut" }}
             />
             {isSeasonal && (
-              <g>
+              <g strokeLinecap="round" strokeLinejoin="round">
+                {/* Cap body: red cone leaning right, tip drooping */}
                 <motion.path
-                  d="M 32 16 C 46 -7 76 -4 83 18 L 91 25"
-                  fill="none"
-                  stroke="#ef4444"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
+                  d="M 24 21 C 24 4 44 -8 64 -5 C 80 -3 90 6 91 19 C 86 15 80 17 77 21 Q 50 3 24 21 Z"
+                  fill="#ef4444"
+                  stroke="#b91c1c"
+                  strokeWidth="2.5"
+                  initial={{ pathLength: 0, fillOpacity: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, fillOpacity: 1, opacity: 1 }}
                   transition={{ duration: t, delay: s, ease: "easeOut" }}
                 />
+                {/* Fur brim hugging the forehead */}
                 <motion.path
-                  d="M 27 18 Q 58 17 85 35"
-                  fill="none"
+                  d="M 19 24 Q 50 2 81 24 Q 83 29 78 31 Q 50 12 22 31 Q 17 29 19 24 Z"
+                  fill="#ffffff"
                   stroke="currentColor"
-                  strokeWidth="4.5"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
+                  strokeWidth="3"
+                  initial={{ pathLength: 0, fillOpacity: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, fillOpacity: 1, opacity: 1 }}
                   transition={{ duration: e, delay: s + 0.15, ease: "easeOut" }}
                 />
+                {/* Pom-pom */}
                 <motion.circle
-                  cx="93"
-                  cy="27"
-                  r="4"
-                  fill="none"
+                  cx="91"
+                  cy="23"
+                  r="6"
+                  fill="#ffffff"
                   stroke="currentColor"
                   strokeWidth="3"
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
+                  style={{ transformOrigin: "91px 23px" }}
                   transition={{ duration: e, delay: u, ease: "easeOut" }}
                 />
               </g>
