@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     description:
       "Frontend engineer building scalable web applications and seamless user experiences with React, Next.js, and TypeScript across fintech, e-commerce, and Web3.",
     url: "https://www.jeremy0x.dev",
-    siteName: "Jeremy",
+    siteName: "Jeremiah Aworetan",
     images: [
       {
         url: "https://www.jeremy0x.dev/thumbnail.jpg",

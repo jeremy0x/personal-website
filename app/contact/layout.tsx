@@ -10,16 +10,34 @@ export const metadata: Metadata = {
     description:
       "Reach out to Jeremiah for frontend engineering work, collaborations, or mentorship.",
     url: "https://www.jeremy0x.dev/contact",
+    siteName: "Jeremiah Aworetan",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://www.jeremy0x.dev/thumbnail.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Jeremiah Aworetan — Frontend Engineer",
+      },
+    ],
   },
   alternates: {
     canonical: "https://www.jeremy0x.dev/contact",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    site: "@thejeremy0x",
+    creator: "@thejeremy0x",
     title: "Contact Jeremiah Aworetan",
     description:
       "Send a message to Jeremiah Aworetan for engineering projects or partnerships.",
+    images: [
+      {
+        url: "https://www.jeremy0x.dev/thumbnail.jpg",
+        alt: "Jeremiah Aworetan — Frontend Engineer",
+      },
+    ],
   },
 };
 

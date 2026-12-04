@@ -33,6 +33,7 @@ export default function Home() {
                   {!prefersReducedMotion && (
                     <>
                       <motion.span
+                        aria-hidden="true"
                         className={`absolute top-0 left-0 z-0 ${
                           isSeasonal
                             ? "text-emerald-500/80 dark:text-emerald-400/85"
@@ -49,6 +50,7 @@ export default function Home() {
                         JEREMY
                       </motion.span>
                       <motion.span
+                        aria-hidden="true"
                         className={`absolute top-0 left-0 z-0 ${
                           isSeasonal
                             ? "text-red-500/85 dark:text-red-400/90"

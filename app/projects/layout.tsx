@@ -12,16 +12,34 @@ export const metadata: Metadata = {
     description:
       "Dive into a curated selection of shipping-grade projects built with Next.js, TypeScript, and modern tooling.",
     url: "https://www.jeremy0x.dev/projects",
+    siteName: "Jeremiah Aworetan",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://www.jeremy0x.dev/thumbnail.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Jeremiah Aworetan — Frontend Engineer",
+      },
+    ],
   },
   alternates: {
     canonical: "https://www.jeremy0x.dev/projects",
   },
   twitter: {
     card: "summary_large_image",
+    site: "@thejeremy0x",
+    creator: "@thejeremy0x",
     title: "Featured Projects | Jeremiah Aworetan",
     description:
       "Browse real-world fintech, commerce, and productivity products crafted by Jeremiah Aworetan.",
+    images: [
+      {
+        url: "https://www.jeremy0x.dev/thumbnail.jpg",
+        alt: "Jeremiah Aworetan — Frontend Engineer",
+      },
+    ],
   },
 };
 
