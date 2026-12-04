@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import { useSeasonalTheme } from "@/utils/useSeasonalTheme";
 import { SeasonalLogo } from "./seasonal-logo";
 import { ChristmasLights } from "./christmas-lights";
+import { CardFrost } from "./card-frost";
 
 interface NavbarProps {
   animationDelay?: number;
@@ -19,12 +20,21 @@ export const Navbar = ({ animationDelay = 0.5 }: NavbarProps) => {
   const isSeasonal = useSeasonalTheme();
 
   return (
-    <nav className="fixed inset-0 z-20 h-fit w-full bg-transparent backdrop-blur-sm transition-all duration-75">
-      <motion.div
-        {...fadeInAnimation}
-        transition={{ delay: animationDelay, duration: 0.5 }}
-        className="mx-auto flex flex-row justify-between p-4 uppercase sm:container sm:p-6"
+    <nav className="fixed inset-x-0 top-0 z-20 h-fit w-full transition-all duration-75">
+      <div
+        className={`relative overflow-hidden ${
+          isSeasonal
+            ? "border-b border-sky-200/40 bg-white/55 backdrop-blur-md dark:border-sky-100/10 dark:bg-neutral-950/35"
+            : "bg-transparent backdrop-blur-sm"
+        }`}
       >
+        <CardFrost corner="top-left" seed={71} intensity="medium" />
+        <CardFrost corner="top-right" seed={72} intensity="medium" />
+        <motion.div
+          {...fadeInAnimation}
+          transition={{ delay: animationDelay, duration: 0.5 }}
+          className="relative z-20 mx-auto flex flex-row justify-between p-4 uppercase sm:container sm:p-6"
+        >
         <Link href="/" title="Home">
           <motion.div
             whileHover={{ scale: 1.05 }}
@@ -55,7 +65,8 @@ export const Navbar = ({ animationDelay = 0.5 }: NavbarProps) => {
           </NavLink>
           <ThemeToggle />
         </div>
-      </motion.div>
+        </motion.div>
+      </div>
       {isSeasonal && <ChristmasLights />}
     </nav>
   );
