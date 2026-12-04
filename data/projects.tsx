@@ -94,7 +94,7 @@ export const projectsData: ProjectData[] = [
 
   {
     name: "Football for Peace",
-    link: "https://football-for-peace.vercel.app",
+    link: "https://about.footballforpeaceglobal.org/",
     description:
       "Interactive showcase of the Football for Peace initiative, celebrating its South American heritage and global mission.",
     detailedDescription:

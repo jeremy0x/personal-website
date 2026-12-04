@@ -12,7 +12,7 @@ Jeremiah Aworetan is a frontend engineer focused on shipping production-ready we
 
 - OWLchemi (https://owlchemi.com): E-commerce storefront for OWLchemi's third-party tested research peptides, with a compliance age gate, GSAP scroll-driven product reveals, Lenis smooth scrolling, and Stripe checkout. Built with React, Vite, Tailwind CSS, and GSAP.
 
-- Football for Peace (https://football-for-peace.vercel.app): Immersive animated timeline experience documenting the history and global impact of the Football for Peace (Fútbol Por La Paz) initiative, including UN partnerships (UNOSDP) and endorsements from Pelé and Maradona. Built with React, Vite, Tailwind CSS, and GSAP to create a cinematic scrolling documentary feel.
+- Football for Peace (https://about.footballforpeaceglobal.org/): Immersive animated timeline experience documenting the history and global impact of the Football for Peace (Fútbol Por La Paz) initiative, including UN partnerships (UNOSDP) and endorsements from Pelé and Maradona. Built with React, Vite, Tailwind CSS, and GSAP to create a cinematic scrolling documentary feel.
 
 - Noblocks (https://noblocks.xyz): Open-source next-gen interface for moving between stablecoins and local currency without friction. Lets users cash out stablecoins to bank or mobile money accounts, or buy stablecoins with fiat, all powered by Paycrest's decentralized liquidity network across Kenya, Uganda, Nigeria, Tanzania, and more. Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion to feel like a modern consumer fintech app, not a DeFi dashboard.
 
