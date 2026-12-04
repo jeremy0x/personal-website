@@ -53,8 +53,6 @@ export const SnowShedOverlay = () => {
     const tick = () => {
       ctx.clearRect(0, 0, width, height);
       const snowRgb = isDark ? "244, 249, 255" : "148, 163, 184";
-      const landThreshold = height - 24;
-
       for (let i = flakes.length - 1; i >= 0; i--) {
         const f = flakes[i];
         f.flutterPhase += f.flutterSpeed;
@@ -63,7 +61,7 @@ export const SnowShedOverlay = () => {
         f.x += f.vx + Math.sin(f.flutterPhase) * 0.45;
         f.y += f.vy;
 
-        if (f.y >= landThreshold) {
+        if (f.y - f.size > height) {
           emitSnowLand({ x: f.x, size: f.size });
           flakes.splice(i, 1);
           continue;
