@@ -96,41 +96,111 @@ export const Preloader = () => {
               transition={{ duration: d, ease: "easeInOut" }}
             />
             {isSeasonal && (
-              <g strokeLinecap="round" strokeLinejoin="round">
-                {/* Cap body: red cone leaning right, tip drooping */}
-                <motion.path
-                  d="M 24 21 C 24 4 44 -8 64 -5 C 80 -3 90 6 91 19 C 86 15 80 17 77 21 Q 50 3 24 21 Z"
-                  fill="#ef4444"
-                  stroke="#b91c1c"
+              <motion.g
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -18, rotate: -14 }
+                }
+                animate={{ opacity: 1, y: 0, rotate: 0 }}
+                style={{ originX: 0.5, originY: 1 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: e }
+                    : {
+                        opacity: { duration: 0.15, delay: s },
+                        default: {
+                          type: "spring",
+                          stiffness: 260,
+                          damping: 13,
+                          delay: s,
+                        },
+                      }
+                }
+              >
+                <defs>
+                  <linearGradient
+                    id="santa-cap-red"
+                    x1="0"
+                    y1="0"
+                    x2="1"
+                    y2="0.4"
+                  >
+                    <stop offset="0" stopColor="#b91c1c" />
+                    <stop offset="0.35" stopColor="#ef4444" />
+                    <stop offset="0.7" stopColor="#dc2626" />
+                    <stop offset="1" stopColor="#991b1b" />
+                  </linearGradient>
+                  <radialGradient id="santa-cap-fur" cx="0.4" cy="0.3" r="0.8">
+                    <stop offset="0.5" stopColor="#ffffff" />
+                    <stop offset="1" stopColor="#d4d4d4" />
+                  </radialGradient>
+                </defs>
+                {/* Shadow on the forehead */}
+                <path
+                  d="M 22 31 Q 50 14 80 31"
+                  stroke="#000000"
+                  strokeOpacity="0.12"
+                  strokeWidth="5"
+                  fill="none"
+                />
+                {/* Cap body flopping to the right */}
+                <path
+                  d="M 24 17 C 25 -3 50 -12 68 -7 C 84 -3 95 12 96 31 C 92 19 85 11 76 17 Z"
+                  fill="url(#santa-cap-red)"
+                />
+                {/* Underside of the flop, fold crease and sheen */}
+                <path
+                  d="M 76 17 C 84 11 91 19 96 31 C 92 21 84 13 76 17 Z"
+                  fill="#7f1d1d"
+                  fillOpacity="0.45"
+                  stroke="none"
+                />
+                <path
+                  d="M 66 -3 C 74 0 80 6 83 12"
+                  stroke="#7f1d1d"
+                  strokeOpacity="0.6"
+                  strokeWidth="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M 34 4 C 40 -3 48 -6 56 -6"
+                  stroke="#ffffff"
+                  strokeOpacity="0.35"
+                  strokeWidth="2"
+                  fill="none"
+                />
+                {/* Fluffy fur brim */}
+                <path
+                  d="M 17 22 A 2.6 2.6 0 0 1 24.3 16.7 A 2.6 2.6 0 0 1 31.7 12.7 A 2.6 2.6 0 0 1 39 10 A 2.6 2.6 0 0 1 46.3 8.7 A 2.6 2.6 0 0 1 53.7 8.7 A 2.6 2.6 0 0 1 61 10 A 2.6 2.6 0 0 1 68.3 12.7 A 2.6 2.6 0 0 1 75.7 16.7 A 2.6 2.6 0 0 1 83 22 A 4.6 4.6 0 0 1 84 31 A 2.6 2.6 0 0 1 76.4 26.1 A 2.6 2.6 0 0 1 68.9 22.4 A 2.6 2.6 0 0 1 61.3 19.9 A 2.6 2.6 0 0 1 53.8 18.7 A 2.6 2.6 0 0 1 46.2 18.7 A 2.6 2.6 0 0 1 38.7 19.9 A 2.6 2.6 0 0 1 31.1 22.4 A 2.6 2.6 0 0 1 23.6 26.1 A 2.6 2.6 0 0 1 16 31 A 4.6 4.6 0 0 1 17 22 Z"
+                  fill="url(#santa-cap-fur)"
+                  className="dark:stroke-neutral-400"
                   strokeWidth="2.5"
-                  initial={{ pathLength: 0, fillOpacity: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, fillOpacity: 1, opacity: 1 }}
-                  transition={{ duration: t, delay: s, ease: "easeOut" }}
                 />
-                {/* Fur brim hugging the forehead */}
+                {/* Pom-pom dangling from the tip */}
                 <motion.path
-                  d="M 19 24 Q 50 2 81 24 Q 83 29 78 31 Q 50 12 22 31 Q 17 29 19 24 Z"
-                  fill="#ffffff"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  initial={{ pathLength: 0, fillOpacity: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, fillOpacity: 1, opacity: 1 }}
-                  transition={{ duration: e, delay: s + 0.15, ease: "easeOut" }}
+                  d="M 96 30.4 A 2.2 2.2 0 0 1 99.6 31.7 A 2.2 2.2 0 0 1 101.5 35 A 2.2 2.2 0 0 1 100.8 38.8 A 2.2 2.2 0 0 1 97.9 41.3 A 2.2 2.2 0 0 1 94.1 41.3 A 2.2 2.2 0 0 1 91.2 38.8 A 2.2 2.2 0 0 1 90.5 35 A 2.2 2.2 0 0 1 92.4 31.7 A 2.2 2.2 0 0 1 96 30.4 Z"
+                  fill="url(#santa-cap-fur)"
+                  className="dark:stroke-neutral-400"
+                  strokeWidth="2.5"
+                  style={{ originX: 0.5, originY: 0 }}
+                  initial={{ rotate: 0 }}
+                  animate={
+                    prefersReducedMotion
+                      ? { rotate: 0 }
+                      : { rotate: [0, 24, -14, 7, -3, 0] }
+                  }
+                  transition={{
+                    duration: 1.1,
+                    delay: s + 0.2,
+                    ease: "easeOut",
+                  }}
                 />
-                {/* Pom-pom */}
-                <motion.circle
-                  cx="91"
-                  cy="23"
-                  r="6"
-                  fill="#ffffff"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  style={{ transformOrigin: "91px 23px" }}
-                  transition={{ duration: e, delay: u, ease: "easeOut" }}
-                />
-              </g>
+              </motion.g>
             )}
             <motion.path
               d="M 32 38 Q 35 33 38 38"
