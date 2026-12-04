@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
+import { CardFrost } from "@/components/card-frost";
 import { CardSnowCap } from "@/components/card-snow-cap";
 import { ProjectModal } from "@/components/project-modal";
 import type { ProjectData } from "@/data/projects";
@@ -89,7 +90,7 @@ export default function Projects() {
     <>
       {!carouselReady && (
         <div className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center px-4 pt-20">
-          <div className="flex aspect-square w-143.75 max-w-full animate-pulse items-center justify-center rounded-2xl border border-black/10 bg-black/5 dark:border-white/15 dark:bg-white/5">
+          <div className="flex aspect-square w-[min(560px,64dvh)] max-w-[calc(100vw-2.5rem)] animate-pulse items-center justify-center rounded-2xl border border-black/10 bg-black/5 dark:border-white/15 dark:bg-white/5">
             <ImSpinner9 className="animate-spin text-4xl" />
           </div>
         </div>
@@ -98,7 +99,7 @@ export default function Projects() {
         initial={{ opacity: 0 }}
         animate={{ opacity: carouselReady ? 1 : 0 }}
         transition={{ duration: 0.3 }}
-        className="max-sm:w-screen"
+        className="w-full"
       >
         <Swiper
           key={effect}
@@ -159,7 +160,7 @@ export default function Projects() {
             <SwiperSlide
               key={index}
               onClick={() => handleSlideClick(index)}
-              style={{ maxWidth: "100%", width: "100%" }}
+              style={isMobile ? { width: "100%" } : undefined}
             >
               <ProjectCard
                 project={project}
@@ -201,7 +202,7 @@ function ProjectCard({
 
   return (
     <div
-      className="relative aspect-square h-143.75 w-143.75 rounded-2xl max-md:h-auto max-md:w-full"
+      className="relative mx-auto aspect-square h-[min(560px,64dvh)] w-[min(560px,64dvh)] rounded-2xl max-md:h-auto max-md:w-[calc(100vw-2.5rem)] max-md:max-w-[520px]"
       onClick={onClick}
     >
       <CardSnowCap
@@ -252,9 +253,10 @@ function ProjectCard({
       <div className="absolute top-0 right-0 bottom-0 left-0 w-full cursor-pointer rounded-2xl bg-white/10 opacity-40 transition-opacity duration-500 sm:opacity-100 sm:hover:opacity-20 dark:bg-black/40" />
 
       <div className="absolute bottom-0 left-0 w-full rounded-2xl p-2">
-        <div className="flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-black/10 bg-white/80 px-2 py-4 text-center backdrop-blur-xs dark:border-white/15 dark:bg-black/60">
-          <p className="text-sm font-medium sm:text-base">{description}</p>
-          <div className="flex items-center gap-4 text-2xl">{logos}</div>
+        <div className="relative flex w-full cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl border border-black/10 bg-white/80 px-2 py-4 text-center backdrop-blur-xs dark:border-white/15 dark:bg-black/60">
+          <CardFrost corner="bottom-right" seed={index + 10} intensity="medium" />
+          <p className="relative z-20 text-sm font-medium sm:text-base">{description}</p>
+          <div className="relative z-20 flex items-center gap-4 text-2xl">{logos}</div>
         </div>
       </div>
       </div>

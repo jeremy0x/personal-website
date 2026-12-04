@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { BiLinkExternal, BiLogoGithub } from "react-icons/bi";
 import { ImSpinner9 } from "react-icons/im";
 import { useMediaQuery } from "@/utils/useMediaQuery";
+import { CardFrost } from "@/components/card-frost";
 import { ProjectData } from "@/data/projects";
 import { getOptimizedImageUrl } from "@/utils/image";
 
@@ -169,12 +170,13 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
             animate="visible"
             exit="exit"
             transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-            className={`relative flex max-h-[90vh] w-full flex-col bg-white text-neutral-900 shadow-xl dark:bg-neutral-900 dark:text-white ${isMobile ? "rounded-t-2xl" : "max-w-2xl rounded-2xl"}`}
+            className={`relative flex max-h-[90vh] w-full flex-col overflow-hidden bg-white text-neutral-900 shadow-xl dark:bg-neutral-900 dark:text-white ${isMobile ? "rounded-t-2xl" : "max-w-2xl rounded-2xl"}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
             onClick={(e) => e.stopPropagation()}
           >
+            <CardFrost corner="bottom-right" seed={42} intensity="subtle" />
             <button
               type="button"
               onClick={onClose}

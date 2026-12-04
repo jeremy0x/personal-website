@@ -85,6 +85,7 @@ input:-webkit-autofill:active {
 }
 
 .swiper {
+  padding-top: 1.75rem !important;
   padding-bottom: 3rem !important;
 }
 
@@ -220,6 +221,11 @@ div.swiper-slide {
   border: 1px solid rgba(0, 0, 0, 0.1);
   box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
   transition: all 0.48s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.contact-card-content > *:not(canvas) {
+  position: relative;
+  z-index: 20;
 }
 
 .contact-card:hover {

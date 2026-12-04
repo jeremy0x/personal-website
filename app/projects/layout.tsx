@@ -72,7 +72,7 @@ export default function ProjectsLayout({ children }: { children: ReactNode }) {
         ]}
       />
       <main className="mx-auto flex min-h-dvh items-center justify-center overflow-x-hidden pt-20 text-neutral-900 dark:text-white">
-        <div className="page-content">{children}</div>
+        <div className="page-content w-full min-w-0">{children}</div>
       </main>
     </>
   );

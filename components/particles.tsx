@@ -27,26 +27,37 @@ interface Particle {
   spinSpeed?: number;
 }
 
-const BUCKET_W = 12;
-const REPOSE_THRESHOLD = 0.55;
-const DEPOSIT_KERNEL = [
-  0.08, 0.22, 0.45, 0.72, 0.92, 1.0, 0.92, 0.72, 0.45, 0.22, 0.08,
-];
+const BUCKET_W = 4;
+const REPOSE_THRESHOLD = 0.95;
+const DEPOSIT_KERNEL = [0.12, 0.36, 0.74, 1.0, 0.74, 0.36, 0.12];
 
 function getPileMaxHeight(canvasHeight: number): number {
-  return Math.min(64, canvasHeight * 0.095);
+  return Math.min(34, canvasHeight * 0.045);
+}
+
+/** Deterministic 1D cosine-interpolated value noise in [0, 1]. */
+function valueNoise1D(x: number, seed: number): number {
+  const xi = Math.floor(x);
+  const xf = x - xi;
+  const hash = (n: number) => {
+    const h = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453123;
+    return h - Math.floor(h);
+  };
+  const u = (1 - Math.cos(xf * Math.PI)) * 0.5;
+  return hash(xi) * (1 - u) + hash(xi + 1) * u;
 }
 
 function createBaselinePile(count: number, maxHeight: number): Float32Array {
   const heights = new Float32Array(count);
   const scale = Math.min(1, maxHeight / 34);
   for (let i = 0; i < count; i++) {
-    const t = i / Math.max(1, count - 1);
-    const wave =
-      Math.sin(t * Math.PI * 2.4 + 0.6) * 5.2 +
-      Math.sin(t * Math.PI * 5.2 + 1.9) * 2.4 +
-      Math.cos(t * Math.PI * 9.5) * 0.8;
-    heights[i] = Math.min(maxHeight, Math.max(10, (20 + wave) * scale));
+    const px = i * BUCKET_W;
+    // Multi-octave organic noise so powder drifts look granular rather than sinusoidal
+    const broad = valueNoise1D(px / 130, 1.3);
+    const medium = valueNoise1D(px / 40, 2.7);
+    const fine = valueNoise1D(px / 14, 5.1);
+    const raw = (3.5 + broad * 4.5 + medium * 4.0 + fine * 3.0) * scale;
+    heights[i] = Math.min(maxHeight, Math.max(2.5, raw));
   }
   return heights;
 }
@@ -142,11 +153,11 @@ function drawSmoothPilePath(
   const len = heights.length;
   if (len < 2) return;
 
-  // 3-tap smoothed height lookup to eliminate any micro-jaggies
+  // Light 3-tap blend preserves crisp powdery mounds while removing hard steps
   const smoothY = (idx: number) => {
     const l = Math.max(0, idx - 1);
     const r = Math.min(len - 1, idx + 1);
-    const h = heights[l] * 0.25 + heights[idx] * 0.5 + heights[r] * 0.25;
+    const h = heights[l] * 0.15 + heights[idx] * 0.7 + heights[r] * 0.15;
     return canvasHeight - h;
   };
 
@@ -190,7 +201,7 @@ export default function ParticlesComponent({
     let pileHeights: Float32Array = new Float32Array(0);
     const mouse = { x: -1000, y: -1000, prevX: -1000 };
 
-    const snowRgb = isDark ? "241, 247, 255" : "148, 163, 184";
+    const snowRgb = isDark ? "241, 247, 255" : "92, 122, 156";
     const bokehSprite = isHoliday ? createBokehSprite(snowRgb) : null;
 
     const initParticles = () => {
@@ -252,16 +263,16 @@ export default function ParticlesComponent({
         0,
         Math.min(pileHeights.length - 1, Math.round(clampedX / BUCKET_W)),
       );
-      const baseAmount = 0.16 * flakeSize;
+      const baseAmount = 0.22 * flakeSize;
 
-      for (let offset = -5; offset <= 5; offset++) {
+      for (let offset = -3; offset <= 3; offset++) {
         const idx = center + offset;
         if (idx < 0 || idx >= pileHeights.length) continue;
         const current = pileHeights[idx];
         const headroom = Math.max(0, 1 - current / maxHeight);
         pileHeights[idx] = Math.min(
           maxHeight,
-          current + baseAmount * DEPOSIT_KERNEL[offset + 5] * headroom,
+          current + baseAmount * DEPOSIT_KERNEL[offset + 3] * headroom,
         );
       }
     };
@@ -298,7 +309,7 @@ export default function ParticlesComponent({
         const dist = Math.abs(bx - cx);
         if (dist < radiusPx) {
           const factor = Math.cos((dist / radiusPx) * Math.PI * 0.5);
-          pileHeights[i] = Math.max(4, pileHeights[i] - depthPx * factor);
+          pileHeights[i] = Math.max(1.5, pileHeights[i] - depthPx * factor);
         }
       }
 
@@ -341,21 +352,25 @@ export default function ParticlesComponent({
       );
       if (isDark) {
         snowGrad.addColorStop(0, "#ffffff");
-        snowGrad.addColorStop(0.5, "#ffffff");
-        snowGrad.addColorStop(1, "#f3f6fa");
-        ctx.shadowColor = "rgba(255, 255, 255, 0.25)";
-        ctx.shadowBlur = 10;
-        ctx.shadowOffsetY = -1;
+        snowGrad.addColorStop(0.7, "#ffffff");
+        snowGrad.addColorStop(1, "#f5f7fa");
+        ctx.shadowBlur = 0;
       } else {
-        snowGrad.addColorStop(0, "#ffffff");
-        snowGrad.addColorStop(0.5, "#ffffff");
-        snowGrad.addColorStop(1, "#f1f5f9");
-        ctx.shadowColor = "rgba(15, 23, 42, 0.10)";
-        ctx.shadowBlur = 10;
+        snowGrad.addColorStop(0, "#f4f8fc");
+        snowGrad.addColorStop(0.55, "#dce8f5");
+        snowGrad.addColorStop(1, "#c4d8ec");
+        ctx.shadowColor = "rgba(71, 108, 148, 0.34)";
+        ctx.shadowBlur = 7;
         ctx.shadowOffsetY = -2;
       }
       ctx.fillStyle = snowGrad;
       ctx.fill();
+      if (!isDark) {
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(100, 142, 184, 0.72)";
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
       ctx.restore();
     };
 
@@ -430,10 +445,14 @@ export default function ParticlesComponent({
           }
         }
 
+        const renderOpacity = isDark
+          ? drawOpacity
+          : Math.min(0.85, drawOpacity * 1.45 + 0.16);
+
         if (p.depth === 2 && bokehSprite) {
           const diameter = drawSize * 3.2;
           ctx.save();
-          ctx.globalAlpha = drawOpacity;
+          ctx.globalAlpha = renderOpacity;
           ctx.drawImage(
             bokehSprite,
             p.x - diameter * 0.5,
@@ -443,7 +462,7 @@ export default function ParticlesComponent({
           );
           ctx.restore();
         } else {
-          ctx.fillStyle = `rgba(${snowRgb}, ${drawOpacity})`;
+          ctx.fillStyle = `rgba(${snowRgb}, ${renderOpacity})`;
           ctx.beginPath();
           ctx.arc(p.x, p.y, drawSize, 0, Math.PI * 2);
           ctx.fill();

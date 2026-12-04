@@ -7,6 +7,7 @@ import { RiTimeZoneLine } from "react-icons/ri";
 
 import { fadeInAnimation } from "@/utils/framerAnimations";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { CardFrost } from "@/components/card-frost";
 import { CardSnowCap } from "@/components/card-snow-cap";
 import { SnowText } from "@/components/snow-text";
 import { useSeasonalTheme } from "@/utils/useSeasonalTheme";
@@ -63,6 +64,7 @@ export default function Page() {
                     shedSignal={shedSignals[0]}
                   />
                   <div className="contact-card-content">
+                    <CardFrost corner="bottom-right" seed={1} intensity="medium" />
                     <SiGmail className="mb-4 text-3xl text-neutral-400 transition-colors group-hover:text-neutral-900 dark:text-gray-500 dark:group-hover:text-white" />
                     <h2 className="mb-2 text-xs font-bold tracking-widest text-neutral-400 uppercase">
                       Email
@@ -88,6 +90,7 @@ export default function Page() {
                     shedSignal={shedSignals[1]}
                   />
                   <div className="contact-card-content">
+                    <CardFrost corner="top-right" seed={2} intensity="medium" />
                     <SiCalendly className="mb-4 text-3xl text-neutral-400 transition-colors group-hover:text-neutral-900 dark:text-gray-500 dark:group-hover:text-white" />
                     <h2 className="mb-2 text-xs font-bold tracking-widest text-neutral-400 uppercase">
                       Calendar
@@ -110,6 +113,7 @@ export default function Page() {
                     shedSignal={shedSignals[2]}
                   />
                   <div className="contact-card-content">
+                    <CardFrost corner="bottom-left" seed={3} intensity="medium" />
                     <RiTimeZoneLine className="mb-4 text-3xl text-neutral-400 dark:text-gray-500" />
                     <h2 className="mb-2 text-xs font-bold tracking-widest text-neutral-400 uppercase">
                       Time Zone
