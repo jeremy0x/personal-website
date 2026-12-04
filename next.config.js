@@ -15,6 +15,16 @@ const nextConfig = {
         source: "/:file(llms.txt|llms-full.txt)",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
+      {
+        source: "/Resume_JeremiahAworetan.pdf",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '<https://www.jeremy0x.dev/Resume_JeremiahAworetan.pdf>; rel="canonical"',
+          },
+        ],
+      },
     ];
   },
   async redirects() {

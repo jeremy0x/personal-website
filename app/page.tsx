@@ -98,7 +98,7 @@ export default function Home() {
                 </Link>
 
                 <a
-                  href="/Resume_JeremiahAworetan.pdf?v=20260716"
+                  href="/Resume_JeremiahAworetan.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
