@@ -224,7 +224,13 @@ export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
                         Project Details:
                       </h3>
                       <p className="text-neutral-600 dark:text-gray-400">
-                        {project.detailedDescription}
+                        {project.detailedDescription}{" "}
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="font-medium whitespace-nowrap text-neutral-900 underline decoration-neutral-400 underline-offset-4 transition-colors hover:decoration-neutral-900 dark:text-white dark:decoration-neutral-600 dark:hover:decoration-white"
+                        >
+                          Learn more
+                        </Link>
                       </p>
                     </div>
                   )}
