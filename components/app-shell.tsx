@@ -17,7 +17,7 @@ const ParticlesComponent = dynamic(() => import("@/components/particles"), {
 
 export const AppShell = () => {
   const pathname = usePathname();
-  const showSocials = pathname !== "/projects";
+  const showSocials = !pathname.startsWith("/projects");
   const isSeasonal = useSeasonalTheme();
 
   useEffect(() => {
