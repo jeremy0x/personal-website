@@ -27,38 +27,11 @@ interface Particle {
   spinSpeed?: number;
 }
 
-interface LandedFlake {
-  x: number;
-  depthOffset: number;
-  size: number;
-  age: number;
-  holdFrames: number;
-  fadeFrames: number;
-  twinklePhase: number;
-  twinkleSpeed: number;
-}
-
-interface SnowGlint {
-  u: number;
-  depthFrac: number;
-  phase: number;
-  speed: number;
-  radius: number;
-}
-
 const BUCKET_W = 12;
 const REPOSE_THRESHOLD = 0.55;
 const DEPOSIT_KERNEL = [
   0.08, 0.22, 0.45, 0.72, 0.92, 1.0, 0.92, 0.72, 0.45, 0.22, 0.08,
 ];
-
-const SNOW_GLINTS: SnowGlint[] = Array.from({ length: 16 }, (_, i) => ({
-  u: (i + 0.5) / 16 + Math.sin(i * 4.3) * 0.018,
-  depthFrac: 0.25 + ((i * 37) % 10) * 0.055,
-  phase: i * 1.15,
-  speed: 0.025 + (i % 4) * 0.008,
-  radius: 0.9 + (i % 3) * 0.35,
-}));
 
 function getPileMaxHeight(canvasHeight: number): number {
   return Math.min(64, canvasHeight * 0.095);
@@ -160,44 +133,6 @@ function createSnowflake(
   };
 }
 
-function drawHarmonicHill(
-  ctx: CanvasRenderingContext2D,
-  canvasWidth: number,
-  canvasHeight: number,
-  baseHeight: number,
-  freq1: number,
-  phase1: number,
-  amp1: number,
-  freq2: number,
-  phase2: number,
-  amp2: number,
-) {
-  const step = 18;
-  const points = Math.max(2, Math.ceil(canvasWidth / step) + 1);
-  const yAt = (x: number) => {
-    const t = x / Math.max(1, canvasWidth);
-    const h =
-      baseHeight +
-      Math.sin(t * Math.PI * freq1 + phase1) * amp1 +
-      Math.cos(t * Math.PI * freq2 + phase2) * amp2;
-    return canvasHeight - Math.max(4, h);
-  };
-
-  ctx.beginPath();
-  ctx.moveTo(0, yAt(0));
-  for (let i = 0; i < points - 1; i++) {
-    const x0 = i * step;
-    const x1 = Math.min(canvasWidth, (i + 1) * step);
-    const y0 = yAt(x0);
-    const y1 = yAt(x1);
-    ctx.quadraticCurveTo(x0, y0, (x0 + x1) * 0.5, (y0 + y1) * 0.5);
-  }
-  ctx.lineTo(canvasWidth, yAt(canvasWidth));
-  ctx.lineTo(canvasWidth, canvasHeight);
-  ctx.lineTo(0, canvasHeight);
-  ctx.closePath();
-}
-
 function drawSmoothPilePath(
   ctx: CanvasRenderingContext2D,
   heights: Float32Array,
@@ -252,7 +187,6 @@ export default function ParticlesComponent({
 
     let animationFrameId = 0;
     let particles: Particle[] = [];
-    let landedFlakes: LandedFlake[] = [];
     let pileHeights: Float32Array = new Float32Array(0);
     const mouse = { x: -1000, y: -1000, prevX: -1000 };
 
@@ -261,7 +195,6 @@ export default function ParticlesComponent({
 
     const initParticles = () => {
       particles = [];
-      landedFlakes = [];
       if (isHoliday) {
         const count = canvas.width < 640 ? 45 : 75;
         for (let i = 0; i < count; i++) {
@@ -331,20 +264,6 @@ export default function ParticlesComponent({
           current + baseAmount * DEPOSIT_KERNEL[offset + 5] * headroom,
         );
       }
-
-      if (landedFlakes.length >= 75) {
-        landedFlakes.shift();
-      }
-      landedFlakes.push({
-        x: clampedX,
-        depthOffset: Math.random() * 4,
-        size: Math.max(1.3, Math.min(3.2, flakeSize * 0.68)),
-        age: 0,
-        holdFrames: 75 + Math.floor(Math.random() * 75),
-        fadeFrames: 45 + Math.floor(Math.random() * 30),
-        twinklePhase: Math.random() * Math.PI * 2,
-        twinkleSpeed: 0.1 + Math.random() * 0.12,
-      });
     };
 
     const relaxPile = () => {
@@ -383,29 +302,6 @@ export default function ParticlesComponent({
         }
       }
 
-      // Kick nearby landed sparkles back into the air
-      for (let i = landedFlakes.length - 1; i >= 0; i--) {
-        const lf = landedFlakes[i];
-        if (Math.abs(lf.x - cx) < radiusPx) {
-          if (particles.length < 115) {
-            const bIdx = Math.max(
-              0,
-              Math.min(pileHeights.length - 1, Math.round(lf.x / BUCKET_W)),
-            );
-            const flake = createSnowflake(canvas.width, canvas.height, false);
-            flake.x = lf.x;
-            flake.y = canvas.height - pileHeights[bIdx] - 2;
-            flake.vx = (lf.x - cx) * 0.05 + (Math.random() - 0.5) * 2.2;
-            flake.vy = -(1.2 + Math.random() * 2.0);
-            flake.depth = 1;
-            flake.size = lf.size;
-            flake.baseSize = lf.size;
-            particles.push(flake);
-          }
-          landedFlakes.splice(i, 1);
-        }
-      }
-
       if (puffCount > 0 && particles.length < 110) {
         const centerIdx = Math.max(
           0,
@@ -426,177 +322,41 @@ export default function ParticlesComponent({
       }
     };
 
-    const drawSnowPiles = (stepPhysics: boolean) => {
+    const drawSnowPiles = () => {
       if (pileHeights.length < 2) return;
-      const maxHeight = getPileMaxHeight(canvas.height);
-
-      let avgPile = 0;
+      let peakHeight = 0;
       for (let i = 0; i < pileHeights.length; i++) {
-        avgPile += pileHeights[i];
+        if (pileHeights[i] > peakHeight) {
+          peakHeight = pileHeights[i];
+        }
       }
-      avgPile /= pileHeights.length;
 
-      // 1. Far misty snowhill (non-wrapping smooth harmonic)
-      const farBase = Math.min(maxHeight + 16, avgPile * 0.95 + 14);
-      drawHarmonicHill(
-        ctx,
-        canvas.width,
-        canvas.height,
-        farBase,
-        2.1,
-        0.9,
-        8.5,
-        4.3,
-        2.2,
-        3.5,
-      );
-      const farGrad = ctx.createLinearGradient(
-        0,
-        canvas.height - farBase - 14,
-        0,
-        canvas.height,
-      );
-      if (isDark) {
-        farGrad.addColorStop(0, "rgba(203, 220, 245, 0.09)");
-        farGrad.addColorStop(1, "rgba(203, 220, 245, 0.03)");
-      } else {
-        farGrad.addColorStop(0, "rgba(219, 234, 254, 0.5)");
-        farGrad.addColorStop(1, "rgba(219, 234, 254, 0.2)");
-      }
-      ctx.fillStyle = farGrad;
-      ctx.fill();
-
-      // 2. Mid snowhill (counter-phase smooth harmonic)
-      const midBase = Math.min(maxHeight + 10, avgPile * 0.95 + 8);
-      drawHarmonicHill(
-        ctx,
-        canvas.width,
-        canvas.height,
-        midBase,
-        2.8,
-        3.4,
-        6.8,
-        5.5,
-        0.5,
-        2.6,
-      );
-      const midGrad = ctx.createLinearGradient(
-        0,
-        canvas.height - midBase - 12,
-        0,
-        canvas.height,
-      );
-      if (isDark) {
-        midGrad.addColorStop(0, "rgba(224, 238, 255, 0.17)");
-        midGrad.addColorStop(1, "rgba(224, 238, 255, 0.07)");
-      } else {
-        midGrad.addColorStop(0, "rgba(226, 238, 250, 0.78)");
-        midGrad.addColorStop(1, "rgba(203, 220, 240, 0.5)");
-      }
-      ctx.fillStyle = midGrad;
-      ctx.fill();
-
-      // 3. Front dynamic snowbank (no hard stroke; soft feathered winter lighting)
       ctx.save();
       drawSmoothPilePath(ctx, pileHeights, canvas.width, canvas.height);
-      const frontGrad = ctx.createLinearGradient(
+      const snowGrad = ctx.createLinearGradient(
         0,
-        canvas.height - maxHeight - 4,
+        canvas.height - peakHeight,
         0,
         canvas.height,
       );
       if (isDark) {
-        frontGrad.addColorStop(0, "rgba(248, 252, 255, 0.48)");
-        frontGrad.addColorStop(0.55, "rgba(214, 230, 248, 0.24)");
-        frontGrad.addColorStop(1, "rgba(186, 208, 235, 0.12)");
-        ctx.shadowColor = "rgba(224, 242, 254, 0.35)";
-        ctx.shadowBlur = 12;
+        snowGrad.addColorStop(0, "#ffffff");
+        snowGrad.addColorStop(0.5, "#ffffff");
+        snowGrad.addColorStop(1, "#f3f6fa");
+        ctx.shadowColor = "rgba(255, 255, 255, 0.25)";
+        ctx.shadowBlur = 10;
         ctx.shadowOffsetY = -1;
       } else {
-        frontGrad.addColorStop(0, "rgba(252, 254, 255, 0.98)");
-        frontGrad.addColorStop(0.55, "rgba(214, 228, 245, 0.88)");
-        frontGrad.addColorStop(1, "rgba(196, 214, 236, 0.76)");
-        ctx.shadowColor = "rgba(148, 163, 184, 0.32)";
-        ctx.shadowBlur = 12;
+        snowGrad.addColorStop(0, "#ffffff");
+        snowGrad.addColorStop(0.5, "#ffffff");
+        snowGrad.addColorStop(1, "#f1f5f9");
+        ctx.shadowColor = "rgba(15, 23, 42, 0.10)";
+        ctx.shadowBlur = 10;
         ctx.shadowOffsetY = -2;
       }
-      ctx.fillStyle = frontGrad;
+      ctx.fillStyle = snowGrad;
       ctx.fill();
       ctx.restore();
-
-      // Subtle snow glints inside the front snowbank
-      for (let i = 0; i < SNOW_GLINTS.length; i++) {
-        const g = SNOW_GLINTS[i];
-        if (stepPhysics) {
-          g.phase += g.speed;
-        }
-        const alpha = Math.max(0, Math.sin(g.phase)) * (isDark ? 0.42 : 0.65);
-        if (alpha < 0.04) continue;
-        const gx = Math.max(8, Math.min(canvas.width - 8, g.u * canvas.width));
-        const bIdx = Math.max(
-          0,
-          Math.min(pileHeights.length - 1, Math.round(gx / BUCKET_W)),
-        );
-        const h = pileHeights[bIdx];
-        const gy = canvas.height - h * (1 - g.depthFrac);
-        ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(gx, gy, g.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Landed flakes: wait, sparkle on crest, then fade away cleanly
-      for (let i = landedFlakes.length - 1; i >= 0; i--) {
-        const lf = landedFlakes[i];
-        const totalLife = lf.holdFrames + lf.fadeFrames;
-        if (stepPhysics) {
-          lf.age += 1;
-          lf.twinklePhase += lf.twinkleSpeed;
-          if (lf.age >= totalLife) {
-            landedFlakes.splice(i, 1);
-            continue;
-          }
-        }
-
-        const fadeProgress =
-          lf.age < lf.holdFrames
-            ? 0
-            : (lf.age - lf.holdFrames) / lf.fadeFrames;
-        const lifeOpacity = 1 - fadeProgress;
-        const pulse = 0.55 + 0.45 * Math.sin(lf.twinklePhase);
-        const alpha = lifeOpacity * pulse * (isDark ? 0.92 : 0.85);
-        if (alpha <= 0.02) continue;
-
-        const bIdx = Math.max(
-          0,
-          Math.min(pileHeights.length - 1, Math.round(lf.x / BUCKET_W)),
-        );
-        const ly = canvas.height - pileHeights[bIdx] + lf.depthOffset;
-        const r = lf.size * (1 - fadeProgress * 0.45);
-
-        ctx.fillStyle = isDark
-          ? `rgba(255, 255, 255, ${alpha})`
-          : `rgba(255, 255, 255, ${Math.min(1, alpha * 1.05)})`;
-        ctx.beginPath();
-        ctx.arc(lf.x, ly, r, 0, Math.PI * 2);
-        ctx.fill();
-
-        const starStrength = Math.sin(lf.twinklePhase);
-        if (starStrength > 0.15 && lifeOpacity > 0.15) {
-          const arm = r * (2.2 + starStrength * 1.4);
-          const starAlpha = alpha * starStrength * 0.9;
-          ctx.strokeStyle = isDark
-            ? `rgba(224, 242, 254, ${starAlpha})`
-            : `rgba(255, 255, 255, ${starAlpha})`;
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          ctx.moveTo(lf.x - arm, ly);
-          ctx.lineTo(lf.x + arm, ly);
-          ctx.moveTo(lf.x, ly - arm);
-          ctx.lineTo(lf.x, ly + arm);
-          ctx.stroke();
-        }
-      }
     };
 
     const renderHolidayFrame = (stepPhysics: boolean) => {
@@ -690,7 +450,7 @@ export default function ParticlesComponent({
         }
       }
 
-      drawSnowPiles(stepPhysics);
+      drawSnowPiles();
     };
 
     const renderPolygonFrame = (stepPhysics: boolean) => {
